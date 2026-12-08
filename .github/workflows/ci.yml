@@ -9,12 +9,12 @@ on:
 
 jobs:
   ci:
-    uses: charlieh0tel/deb-workflows/.github/workflows/python-ci.yml@772b6aa621b1353a0066181cdc16fa3bd9cebe66 # v1
+    uses: charlieh0tel/deb-workflows/.github/workflows/python-ci.yml@c2d8b60343a8bb4d4f2f8406098875b99684f976 # v1
   mypy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: make mypy
   kicad:
     # The tests the other jobs skip for want of kicad-cli (KiCad 10),
@@ -36,7 +36,7 @@ jobs:
             10.*) ;;
             *) echo "::error::KiCad $version, not 10: is the PPA down?"; exit 1 ;;
           esac
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: |
           set -o pipefail
           uv venv --system-site-packages --python /usr/bin/python3
