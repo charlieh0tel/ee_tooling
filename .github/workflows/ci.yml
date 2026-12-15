@@ -9,7 +9,7 @@ on:
 
 jobs:
   ci:
-    uses: charlieh0tel/deb-workflows/.github/workflows/python-ci.yml@c2d8b60343a8bb4d4f2f8406098875b99684f976 # v1
+    uses: charlieh0tel/deb-workflows/.github/workflows/python-ci.yml@46edf400ede77ea47abfc25ecb356c71cb97abfa # v1
   mypy:
     runs-on: ubuntu-latest
     steps:
