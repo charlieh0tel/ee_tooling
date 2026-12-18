@@ -23,7 +23,7 @@ Rules for schematics and boards, for anyone (or any agent) editing them.
   connection grid, so it reads as drawn by hand: signal left to right,
   supplies up, ground down.  A library symbol's pins 2.54 mm (100
   mil; KiCad Library Convention S4.1) apart.
-- A wire of at least 2.54 mm off every pin before it joins
+- A wire of at least one grid unit (1.27 mm) off every pin before it joins
   anything.  No pin on a rail, no power or ground symbol on a pin, no
   pin touching a pin.
 - A junction dot on every join of three or more.

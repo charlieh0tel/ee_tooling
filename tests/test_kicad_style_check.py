@@ -167,9 +167,14 @@ def test_library_pins_half_grid_off_origin() -> None:
     assert not [f for f in checked.findings if "library" in f.message]
 
 
+def test_pin_wire_of_one_grid_unit() -> None:
+    short = [*CLEAN[:4], wire((50.8, 45.72), (50.8, 44.45)), *CLEAN[5:]]
+    assert not [p for p in problems(*short) if "pin wire shorter" in p]
+
+
 def test_pin_wire_shorter_than_grid() -> None:
     short = [*CLEAN[:4], wire((50.8, 45.72), (50.8, 44.45)), *CLEAN[5:]]
-    assert "pin wire shorter than 2.54 mm: R1 pin 1 at (50.8, 45.72)" in problems(*short)
+    assert "pin wire shorter than 2.54 mm: R1 pin 1 at (50.8, 45.72)" in problems(*short, grid=2.54)
 
 
 def test_junction_at_a_tee() -> None:

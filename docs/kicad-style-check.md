@@ -27,7 +27,8 @@ files; `docs/kicad-rules.md` lists the overlap.
   a few of KiCad's own fail it.
 - No pin touching another part's pin, no power symbol on a pin, no pin
   on a wire's run, no pin without a wire or no-connect.
-- A pin's wire at least 2.54 mm long (`PIN_WIRE`), and its only wire.
+- A pin's wire at least one grid unit long (`--grid`, 1.27 mm), and its
+  only wire.
 - A junction on every join of three or more, and nowhere else.
 - No-connects on pins (hidden pins count); no zero-length or
   overlapping wires.
