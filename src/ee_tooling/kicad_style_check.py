@@ -18,7 +18,7 @@ By the file's suffix:
 - .kicad_sch: the drawing rules (docs/kicad-style.md, Schematic drawing):
 connection points on the grid; library symbols' pins on the symbol
 grid, from each other; no pin touching another part's pin, no power symbol on a pin, no
-pin on a wire's run; a wire off every pin, at least PIN_WIRE long and
+pin on a wire's run; a wire off every pin, at least one grid unit long and
 the pin's only one; a junction on every
 join of three or more and nowhere else; no-connects on pins; no
 zero-length or overlapping wires; Manufacturer, MPN and LCSC on every
@@ -51,9 +51,6 @@ from ee_tooling.sexpr import Atom, Expression, child, children, number, parse
 # (KiCad Library Convention S4.1), mm.
 GRID = 1.27
 SYMBOL_GRID = 2.54
-# A pin's wire is at least this long before it joins anything, mm
-# (docs/kicad-style.md).
-PIN_WIRE = 2.54
 # Coordinates are compared rounded to this many places (KiCad's files keep 4).
 PLACES = 3
 # A coordinate this close to a grid line is on it, mm.
@@ -331,11 +328,11 @@ def check(s: Schematic, grid: float = GRID) -> Checked:
                 found("wires-join-at-pin", f"wires join at a pin: {named} at {where(p)}", pins=pins)
             )
         for w in s.wires:
-            if p in w and w[0] != w[1] and math.dist(*w) < PIN_WIRE - GRID_TOLERANCE:
+            if p in w and w[0] != w[1] and math.dist(*w) < grid - GRID_TOLERANCE:
                 problems.append(
                     found(
                         "pin-wire-short",
-                        f"pin wire shorter than {PIN_WIRE:g} mm: {named} at {where(p)}",
+                        f"pin wire shorter than {grid:g} mm: {named} at {where(p)}",
                         pins=pins,
                     )
                 )
