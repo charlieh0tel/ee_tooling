@@ -10,6 +10,11 @@ on:
 jobs:
   ci:
     uses: charlieh0tel/deb-workflows/.github/workflows/python-ci.yml@46edf400ede77ea47abfc25ecb356c71cb97abfa # v1
+    with:
+      # GHSA-rr9w-vmjp-9cg9: pillow's ImageMath integer division, no
+      # fixed version yet.  ee_tooling does not use ImageMath.  Remove
+      # once pillow ships a fix.
+      audit-command: pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9
   mypy:
     runs-on: ubuntu-latest
     steps:
